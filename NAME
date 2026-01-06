@@ -1,0 +1,186 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Moto {
+    string placa;
+    string propietario;
+    float puntos;
+};
+
+vector<Moto> motos;
+
+// Crear competidores
+void crear() {
+    motos.clear(); // limpiar por si ya existen datos
+    for (int i = 0; i < 3; i++) {
+        Moto m;
+        cout << "\nIngrese la placa del competidor " << i + 1 << ": ";
+        cin >> m.placa;
+        cin.ignore();
+
+        cout << "Ingrese el nombre del propietario: ";
+        getline(cin, m.propietario);
+
+        cout << "Ingrese el puntaje: ";
+        cin >> m.puntos;
+
+        motos.push_back(m);
+    }
+}
+
+// Sumar puntos
+void suma() {
+    float total = 0;
+    for (int i = 0; i < motos.size(); i++) {
+        total += motos[i].puntos;
+    }
+    cout << "\nSumatoria total de puntos: " << total << endl;
+}
+
+// Ganador
+void ganador() {
+    if (motos.empty()) {
+        cout << "No hay competidores registrados.\n";
+        return;
+    }
+
+    int pos = 0;
+    for (int i = 1; i < motos.size(); i++) {
+        if (motos[i].puntos > motos[pos].puntos) {
+            pos = i;
+        }
+    }
+
+    cout << "\nGanador de la carrera:\n";
+    cout << "Placa: " << motos[pos].placa << endl;
+    cout << "Propietario: " << motos[pos].propietario << endl;
+    cout << "Puntos: " << motos[pos].puntos << endl;
+}
+
+int main() {
+    int opcion;
+
+    do {
+        cout << "\n------------ MENU ------------------\n";
+        cout << "1. Crear competidores\n";
+        cout << "2. Suma total del puntaje\n";
+        cout << "3. Ganador de la carrera\n";
+        cout << "4. Salir\n";
+        cout << "Ingrese una opcion: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                crear();
+                break;
+            case 2:
+                suma();
+                break;
+            case 3:
+                ganador();
+                break;
+            case 4:
+                cout << "Saliendo...\n";
+                break;
+            default:
+                cout << "Opcion incorrecta\n";
+        }
+    } while (opcion != 4);
+
+    return 0;
+}
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Moto {
+    string placa;
+    string propietario;
+    float puntos;
+};
+
+vector<Moto> motos;
+
+// Crear competidores
+void crear() {
+    motos.clear(); // limpiar por si ya existen datos
+    for (int i = 0; i < 3; i++) {
+        Moto m;
+        cout << "\nIngrese la placa del competidor " << i + 1 << ": ";
+        cin >> m.placa;
+        cin.ignore();
+
+        cout << "Ingrese el nombre del propietario: ";
+        getline(cin, m.propietario);
+
+        cout << "Ingrese el puntaje: ";
+        cin >> m.puntos;
+
+        motos.push_back(m);
+    }
+}
+
+// Sumar puntos
+void suma() {
+    float total = 0;
+    for (int i = 0; i < motos.size(); i++) {
+        total += motos[i].puntos;
+    }
+    cout << "\nSumatoria total de puntos: " << total << endl;
+}
+
+// Ganador
+void ganador() {
+    if (motos.empty()) {
+        cout << "No hay competidores registrados.\n";
+        return;
+    }
+
+    int pos = 0;
+    for (int i = 1; i < motos.size(); i++) {
+        if (motos[i].puntos > motos[pos].puntos) {
+            pos = i;
+        }
+    }
+
+    cout << "\nGanador de la carrera:\n";
+    cout << "Placa: " << motos[pos].placa << endl;
+    cout << "Propietario: " << motos[pos].propietario << endl;
+    cout << "Puntos: " << motos[pos].puntos << endl;
+}
+
+int main() {
+    int opcion;
+
+    do {
+        cout << "\n------------ MENU ------------------\n";
+        cout << "1. Crear competidores\n";
+        cout << "2. Suma total del puntaje\n";
+        cout << "3. Ganador de la carrera\n";
+        cout << "4. Salir\n";
+        cout << "Ingrese una opcion: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                crear();
+                break;
+            case 2:
+                suma();
+                break;
+            case 3:
+                ganador();
+                break;
+            case 4:
+                cout << "Saliendo...\n";
+                break;
+            default:
+                cout << "Opcion incorrecta\n";
+        }
+    } while (opcion != 4);
+
+    return 0;
+}
